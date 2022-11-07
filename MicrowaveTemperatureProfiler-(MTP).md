@@ -15,3 +15,25 @@ Both laptops are set up for Remote Desktop access. Make sure the VM Firewall is 
 * Make sure the instrument is powered on and the blue connector is attached to the back of the instrument.
 
 ![MTP cabling](https://user-images.githubusercontent.com/4854954/200374018-cf88160e-2931-4c64-9899-1c8e5bec5e36.png)
+![MTP cabling 2](https://user-images.githubusercontent.com/4854954/200374260-92baf4b4-7c23-4d45-8295-3f8e598e172e.png)
+
+When the VM boots, it will start MTPH_control.exe and MTPbin.exe automatically. If it doesn't, open the "MTP" folder on the desktop and start them both.
+
+In order to run in realtime mode, you will need to copy RCF files to C:/MTP/RCF/REF. See operating instructions for how to generate these.
+* Under Data/NGV, you will also need to copy the NGYYYYMMDD.REF file from a previous <PROJECT>/<date> dir to the Data/NGV/<PROJECT>/<date> dir for the current project/date you are working with, and rename the date to be correct. The code doesn't actually use this file for anything, but if it's missing, the code won't work.
+* Toggle the MTP switch on the front of the MTP faceplate so the instrument will begin scanning.
+
+To add a new project, you will have to get out of realtime mode. To do this, run VBP/Misc/MTPsetup/MTPsetup.exe. Don't forget to turn realtime back on when you are done.
+
+# To use the laptops to process the MTP data
+* Boot the MTP laptop, and then boot the realtime VM (eol-mtp-vm1-control)
+* Copy the project dir from C:/MTP/Data/NGV to a USB drive (or maybe just the most recent flight?)
+* Shut down the realtime VM
+* Boot the post-processing VM (eol-mtp-vm2-processing)
+* Copy the project/flight dir from the USB to C:/MTP/Data/NGV
+* Assuming you have already set up the project on the post-processing VM, start MTPbin in immediate mode by going into the MTP folder and clicking MTPbin.vbp
+
+# Firewall
+The VMs on the MTP laptops should always have the firewall turned on, per UCAR policy. The firewall should only be turned off when you need to receive an IWG1 packet in the lab or on the airplane. Make sure the laptop is plugged in to the AC router network.
+![network Routing](https://user-images.githubusercontent.com/4854954/200374784-bcb7f319-803e-40c6-8a17-7171246b9bc3.png)
+* The VMs run COMODO as their firewall. It appears as an icon in the lower right of the VM. Right click the icon, select "Firewall" and then select "Enabled" or "Disabled" as needed.
